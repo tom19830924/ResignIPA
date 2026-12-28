@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Swift and release tests
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check build environment
+        run: |
+          xcodebuild -version
+          xcrun swift --version
+      - name: Run ResignKit tests (including native signing)
+        env:
+          RESIGNIPA_RUN_NATIVE_TESTS: "1"
+        run: swift test
+      - name: Run release packaging tests
+        run: python3 -B -m unittest discover -s Tools -v
