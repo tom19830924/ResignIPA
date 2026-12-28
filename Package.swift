@@ -15,21 +15,18 @@ let package = Package(
     targets: [
         .target(
             name: "ResignKit",
-            dependencies: [.product(name: "ZIPFoundation", package: "ZIPFoundation")],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            dependencies: [.product(name: "ZIPFoundation", package: "ZIPFoundation")]
         ),
         .executableTarget(
             name: "ResignIPACLI",
             dependencies: [
                 "ResignKit",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-            ],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            ]
         ),
         .testTarget(
             name: "ResignKitTests",
-            dependencies: ["ResignKit"],
-            swiftSettings: [.swiftLanguageMode(.v6)]
+            dependencies: ["ResignKit"]
         ),
     ]
 )
